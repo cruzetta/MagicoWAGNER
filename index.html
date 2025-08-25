@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta Mágica | Um Website para Wagner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Mystic Night -->
+    <!-- Application Structure Plan: A single-page, scroll-based narrative structure that presents the proposal like a magic show. Sections for "The Opening" (hero), "The Promise" (features), "The Secret" (investment/timeline), and "The Final Act" (CTA). This transforms a static doc into an engaging experience, demonstrating the creativity promised for the final website and making the proposal more persuasive. -->
+    <!-- Visualization & Content Choices: Investment Breakdown -> Goal: Compare -> Viz: Donut Chart -> Interaction: Hover tooltips for values -> Justification: Visually simplifies the payment split, making it easy to grasp. Library: Chart.js. Project Features -> Goal: Organize -> Viz: Interactive Cards -> Interaction: Hover to reveal details -> Justification: Breaks down deliverables into scannable, engaging elements. Method: HTML/CSS/JS. Timeline -> Goal: Inform -> Viz: Visual 7-day timeline -> Interaction: Hover for milestones -> Justification: Emphasizes the quick delivery schedule. Method: HTML/CSS. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #1a202c;
+            background-image: linear-gradient(160deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            color: #E2E8F0;
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: #FFFFFF;
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-color: #1e293b; 
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(212, 175, 55, 0.1), 0 10px 10px -5px rgba(212, 175, 55, 0.05);
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #D4AF37;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: auto;
+            max-height: 400px;
+        }
+        .text-gold {
+            color: #D4AF37;
+        }
+    </style>
+</head>
+<body class="bg-[#1a202c]">
+
+    <header class="bg-slate-900/80 backdrop-blur-lg sticky top-0 z-50 shadow-lg shadow-black/20">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h3 class="text-2xl font-bold text-white">Proposta Mágica</h3>
+            <div class="hidden md:flex space-x-8">
+                <a href="#projeto" class="nav-link text-gray-300 hover:text-[#D4AF37]">O Projeto</a>
+                <a href="#investimento" class="nav-link text-gray-300 hover:text-[#D4AF37]">Investimento</a>
+                <a href="#prazo" class="nav-link text-gray-300 hover:text-[#D4AF37]">Prazo</a>
+                <a href="#proximos-passos" class="nav-link text-gray-300 hover:text-[#D4AF37]">Próximos Passos</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-gray-300 focus:outline-none">
+                <span class="text-2xl">☰</span>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#projeto" class="block py-2 text-gray-300">O Projeto</a>
+            <a href="#investimento" class="block py-2 text-gray-300">Investimento</a>
+            <a href="#prazo" class="block py-2 text-gray-300">Prazo</a>
+            <a href="#proximos-passos" class="block py-2 text-gray-300">Próximos Passos</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="min-h-[80vh] flex items-center relative">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-4">Olá, Wagner! A mágica começa <span class="text-gold">aqui</span>.</h1>
+                <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
+                    Assim como um grande truque, um website incrível tem o poder de encantar e criar uma conexão inesquecível. Esta é a proposta para tirarmos o seu palco digital da cartola.
+                </p>
+            </div>
+            <div class="absolute bottom-12 left-1/2 transform -translate-x-1/2">
+                <a href="#projeto" class="w-12 h-12 rounded-full border-2 border-white/50 flex items-center justify-center animate-bounce hover:bg-white/10 transition-colors" aria-label="Rolar para a próxima seção">
+                    <span class="text-2xl text-white">↓</span>
+                </a>
+            </div>
+        </section>
+
+        <section id="projeto" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white">O Projeto: Seu Palco Digital</h2>
+                    <p class="text-gray-300 mt-4 max-w-2xl mx-auto">Nosso objetivo é criar um site interativo e criativo que funcione como seu palco principal na internet. Veja os atos que compõem este espetáculo:</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="card p-8 rounded-lg shadow-lg text-center border border-slate-700">
+                        <div class="text-4xl mb-4">✨</div>
+                        <h3 class="text-xl font-bold mb-2 text-white">Design Mágico e Interativo</h3>
+                        <p class="text-gray-400">Uma aparência visual única, com animações que remetem ao universo da mágica, cativando os visitantes.</p>
+                    </div>
+                    <div class="card p-8 rounded-lg shadow-lg text-center border border-slate-700">
+                        <div class="text-4xl mb-4">📜</div>
+                        <h3 class="text-xl font-bold mb-2 text-white">Página de Serviços</h3>
+                        <p class="text-gray-400">Uma seção detalhada para apresentar seus shows para festas infantis, eventos corporativos, e mais.</p>
+                    </div>
+                    <div class="card p-8 rounded-lg shadow-lg text-center border border-slate-700">
+                        <div class="text-4xl mb-4">📸</div>
+                        <h3 class="text-xl font-bold mb-2 text-white">Galeria de Mágicas</h3>
+                        <p class="text-gray-400">Um espaço para exibir suas melhores fotos e vídeos em ação, provando que a mágica é real.</p>
+                    </div>
+                    <div class="card p-8 rounded-lg shadow-lg text-center border border-slate-700">
+                        <div class="text-4xl mb-4">💬</div>
+                        <h3 class="text-xl font-bold mb-2 text-white">Depoimentos de Clientes</h3>
+                        <p class="text-gray-400">A "prova social" de que seu show é um sucesso, com comentários de clientes satisfeitos.</p>
+                    </div>
+                    <div class="card p-8 rounded-lg shadow-lg text-center border border-slate-700">
+                        <div class="text-4xl mb-4">📧</div>
+                        <h3 class="text-xl font-bold mb-2 text-white">Contato Facilitado</h3>
+                        <p class="text-gray-400">Uma página de contato com formulário e links para que ninguém perca a chance de te contratar.</p>
+                    </div>
+                    <div class="card p-8 rounded-lg shadow-lg text-center border border-slate-700">
+                        <div class="text-4xl mb-4">📱</div>
+                        <h3 class="text-xl font-bold mb-2 text-white">Totalmente Responsivo</h3>
+                        <p class="text-gray-400">O site funcionará perfeitamente em computadores, tablets e celulares. A mágica em todas as telas!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="investimento" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#2C3E50]">Investimento e Condições</h2>
+                    <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Para celebrar nossa parceria, preparamos uma condição exclusiva para você hoje.</p>
+                    <div class="mt-6 text-center bg-gray-100 p-6 rounded-lg max-w-md mx-auto">
+                        <span class="text-2xl text-gray-500 line-through">DE R$ 6.000,00</span>
+                        <p class="text-5xl font-bold text-green-500 my-2">POR R$ 995,00</p>
+                    </div>
+                    <p class="text-gray-600 mt-6 max-w-2xl mx-auto">Este valor promocional já inclui 1 ano de domínio e hospedagem.</p>
+                </div>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-12">
+                    <div class="w-full md:w-1/2">
+                        <h3 class="text-2xl font-bold text-center mb-4 text-[#2C3E50]">Divisão do Pagamento</h3>
+                        <div class="chart-container">
+                            <canvas id="investmentChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 text-left">
+                        <div class="bg-gray-50 p-6 rounded-lg mb-4 border border-gray-200">
+                            <h4 class="font-bold text-lg text-[#2C3E50]">40% na Entrada</h4>
+                            <p class="text-2xl font-bold text-green-600">R$ 398,00</p>
+                            <p class="text-gray-600">Para darmos o "passe de mágica" inicial e começarmos a criação.</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                            <h4 class="font-bold text-lg text-[#2C3E50]">60% na Entrega</h4>
+                            <p class="text-2xl font-bold text-blue-600">R$ 597,00</p>
+                            <p class="text-gray-600">Quando o site estiver pronto, no ar e totalmente aprovado por você.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="prazo" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white">Prazo de Entrega</h2>
+                    <p class="text-gray-300 mt-4 max-w-2xl mx-auto">Como em um truque bem ensaiado, a agilidade é fundamental. O site será desenvolvido e entregue em <strong>7 dias</strong> a partir da confirmação da entrada.</p>
+                </div>
+                <div class="relative max-w-4xl mx-auto">
+                    <div class="absolute left-1/2 w-1 bg-[#D4AF37] h-full transform -translate-x-1/2"></div>
+                    <div class="space-y-8">
+                        <div class="flex items-center w-full">
+                            <div class="w-1/2 flex justify-end pr-8">
+                                <div class="bg-slate-800 p-4 rounded-lg shadow-lg text-right border border-slate-700">
+                                    <h4 class="font-bold text-white">Dia 1-2</h4>
+                                    <p class="text-gray-400">Estrutura e Design</p>
+                                </div>
+                            </div>
+                            <div class="w-10 h-10 bg-[#D4AF37] rounded-full z-10 flex items-center justify-center text-slate-900 font-bold">1</div>
+                            <div class="w-1/2"></div>
+                        </div>
+                        <div class="flex items-center w-full">
+                            <div class="w-1/2"></div>
+                            <div class="w-10 h-10 bg-[#D4AF37] rounded-full z-10 flex items-center justify-center text-slate-900 font-bold">2</div>
+                            <div class="w-1/2 flex justify-start pl-8">
+                                <div class="bg-slate-800 p-4 rounded-lg shadow-lg border border-slate-700">
+                                    <h4 class="font-bold text-white">Dia 3-5</h4>
+                                    <p class="text-gray-400">Desenvolvimento</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center w-full">
+                            <div class="w-1/2 flex justify-end pr-8">
+                                <div class="bg-slate-800 p-4 rounded-lg shadow-lg text-right border border-slate-700">
+                                    <h4 class="font-bold text-white">Dia 6</h4>
+                                    <p class="text-gray-400">Revisão e Ajustes</p>
+                                </div>
+                            </div>
+                            <div class="w-10 h-10 bg-[#D4AF37] rounded-full z-10 flex items-center justify-center text-slate-900 font-bold">3</div>
+                            <div class="w-1/2"></div>
+                        </div>
+                         <div class="flex items-center w-full">
+                            <div class="w-1/2"></div>
+                            <div class="w-10 h-10 bg-[#D4AF37] rounded-full z-10 flex items-center justify-center text-slate-900 font-bold">4</div>
+                            <div class="w-1/2 flex justify-start pl-8">
+                                <div class="bg-slate-800 p-4 rounded-lg shadow-lg border border-slate-700">
+                                    <h4 class="font-bold text-white">Dia 7</h4>
+                                    <p class="text-gray-400">Entrega Final!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="proximos-passos" class="py-20 bg-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-[#2C3E50]">O Grande Final: Próximos Passos</h2>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Para começar a mágica, basta seguir estes três simples passos.</p>
+                <div class="flex flex-col md:flex-row justify-center items-center gap-8 mt-12">
+                    <div class="flex items-center gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 bg-[#2C3E50] text-white rounded-full flex items-center justify-center text-xl font-bold">1</div>
+                        <p class="text-lg text-gray-700">Dê o seu "sim" para esta proposta.</p>
+                    </div>
+                    <div class="text-2xl text-gray-300 hidden md:block">→</div>
+                    <div class="flex items-center gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 bg-[#2C3E50] text-white rounded-full flex items-center justify-center text-xl font-bold">2</div>
+                        <p class="text-lg text-gray-700">Realize o pagamento da entrada.</p>
+                    </div>
+                    <div class="text-2xl text-gray-300 hidden md:block">→</div>
+                    <div class="flex items-center gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 bg-[#2C3E50] text-white rounded-full flex items-center justify-center text-xl font-bold">3</div>
+                        <p class="text-lg text-gray-700">Abracadabra! O show vai começar!</p>
+                    </div>
+                </div>
+                <button id="cta-button" class="mt-16 bg-[#D4AF37] text-slate-900 font-bold py-4 px-8 rounded-lg shadow-lg hover:bg-[#b89b31] transition-colors duration-300">
+                    Aproveitar Oferta Mágica!
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-900 text-white py-6">
+        <div class="container mx-auto px-6 text-center">
+            <p>Proposta preparada para Wagner, O Mágico.</p>
+            <p class="text-sm text-gray-400 mt-2">Data: 25 de Agosto de 2025</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            Chart.defaults.color = '#555';
+            Chart.defaults.font.family = "'Montserrat', sans-serif";
+
+            const investmentChartCtx = document.getElementById('investmentChart').getContext('2d');
+            new Chart(investmentChartCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Entrada (40%)', 'Entrega (60%)'],
+                    datasets: [{
+                        label: 'Investimento',
+                        data: [398, 597],
+                        backgroundColor: [
+                            'rgba(39, 174, 96, 0.8)',
+                            'rgba(52, 152, 219, 0.8)'
+                        ],
+                        borderColor: [
+                            '#ffffff'
+                        ],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                             labels: {
+                                color: '#333'
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(context.parsed);
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            const ctaButton = document.getElementById('cta-button');
+            ctaButton.addEventListener('click', () => {
+                const phoneNumber = '5567992734779';
+                const message = encodeURIComponent('Gostei da proposta. Vamos começar.');
+                const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
+                window.open(whatsappUrl, '_blank');
+            });
+        });
+    </script>
+</body>
+</html>
